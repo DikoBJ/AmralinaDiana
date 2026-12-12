@@ -32,6 +32,9 @@
 
         <h1 class="visually-hidden">Diana Amralina, design engineer and product designer</h1>
 
+        <!-- Soft stage light behind the devices; follows the mouse a little -->
+        <div class="lighting" aria-hidden="true"></div>
+
         <!-- Corner icons -->
         <div class="corner-icon corner-icon-left">
             <a href="mailto:Amralina.Diana@gmail.com" aria-label="Email">
@@ -92,58 +95,61 @@
                             <div><dt>Tools</dt><dd>Figma, React, Storybook</dd></div>
                         </dl>
                         <div class="compare-tabs">
-                            <button type="button" class="compare-tab" aria-pressed="true">Home</button>
-                            <button type="button" class="compare-tab" aria-pressed="false">Console</button>
+                            <button type="button" class="compare-tab" aria-pressed="true">Console</button>
+                            <button type="button" class="compare-tab" aria-pressed="false">Home</button>
                             <button type="button" class="compare-tab" aria-pressed="false">Track Editor</button>
                         </div>
                         <div class="compare-pairs">
                             <div class="compare-pair is-current">
-                                <figure class="compare-shot">
-                                    <h4 class="compare-state">Before</h4>
-                                    <button type="button" class="compare-zoom" data-title="Home: Before" aria-label="Enlarge: Home, Before">
-                                        <img src="assets/Compare_home_before.webp" width="1600" height="1190" alt="Old Home screen with the playbacks as a plain text list" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">16 playbacks in a plain list. To see what's running, you have to read it line by line.</figcaption>
-                                </figure>
-                                <figure class="compare-shot is-after">
-                                    <h4 class="compare-state">After</h4>
-                                    <button type="button" class="compare-zoom" data-title="Home: After" aria-label="Enlarge: Home, After">
-                                        <img src="assets/Compare_home_after.webp" width="1600" height="1190" alt="New Home screen with a card for each playback" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">One card per playback. Coloured icons show what's playing or paused at a glance.</figcaption>
-                                </figure>
+                                <div class="compare-bar">
+                                    <button type="button" class="compare-zoom" data-title="Console: Before" aria-label="Enlarge: Console, Before"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                    <span class="compare-hint">Drag to compare</span>
+                                    <button type="button" class="compare-zoom" data-title="Console: After" aria-label="Enlarge: Console, After"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                </div>
+                                <div class="compare-stage">
+                                    <img src="assets/Compare_console_before.webp" width="1600" height="1190" alt="Old Console screen with grey buttons that all look alike" loading="lazy" decoding="async">
+                                    <img src="assets/Compare_console_after.webp" width="1600" height="1190" alt="New Console screen with blue action buttons" loading="lazy" decoding="async">
+                                    <div class="compare-divider" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></div>
+                                    <input type="range" min="0" max="100" value="50" aria-label="Console: before and after" aria-valuetext="50% before, 50% after">
+                                </div>
+                                <div class="compare-notes">
+                                    <p class="compare-caption">Every button is the same grey, so nothing stands out. Playback names are cut off.</p>
+                                    <p class="compare-caption">The main actions are blue, so they're quick to find in a dark control room. Playback names fit in full.</p>
+                                </div>
                             </div>
                             <div class="compare-pair">
-                                <figure class="compare-shot">
-                                    <h4 class="compare-state">Before</h4>
-                                    <button type="button" class="compare-zoom" data-title="Console: Before" aria-label="Enlarge: Console, Before">
-                                        <img src="assets/Compare_console_before.webp" width="1600" height="1190" alt="Old Console screen with grey buttons that all look alike" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">Every button is the same grey, so nothing stands out. Playback names are cut off.</figcaption>
-                                </figure>
-                                <figure class="compare-shot is-after">
-                                    <h4 class="compare-state">After</h4>
-                                    <button type="button" class="compare-zoom" data-title="Console: After" aria-label="Enlarge: Console, After">
-                                        <img src="assets/Compare_console_after.webp" width="1600" height="1190" alt="New Console screen with blue action buttons" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">The main actions are blue, so they're quick to find in a dark control room. Playback names fit in full.</figcaption>
-                                </figure>
+                                <div class="compare-bar">
+                                    <button type="button" class="compare-zoom" data-title="Home: Before" aria-label="Enlarge: Home, Before"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                    <span class="compare-hint">Drag to compare</span>
+                                    <button type="button" class="compare-zoom" data-title="Home: After" aria-label="Enlarge: Home, After"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                </div>
+                                <div class="compare-stage">
+                                    <img src="assets/Compare_home_before.webp" width="1600" height="1190" alt="Old Home screen with the playbacks as a plain text list" loading="lazy" decoding="async">
+                                    <img src="assets/Compare_home_after.webp" width="1600" height="1190" alt="New Home screen with a card for each playback" loading="lazy" decoding="async">
+                                    <div class="compare-divider" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></div>
+                                    <input type="range" min="0" max="100" value="50" aria-label="Home: before and after" aria-valuetext="50% before, 50% after">
+                                </div>
+                                <div class="compare-notes">
+                                    <p class="compare-caption">16 playbacks in a plain list. To see what's running, you have to read it line by line.</p>
+                                    <p class="compare-caption">One card per playback. Coloured icons show what's playing or paused at a glance.</p>
+                                </div>
                             </div>
                             <div class="compare-pair">
-                                <figure class="compare-shot">
-                                    <h4 class="compare-state">Before</h4>
-                                    <button type="button" class="compare-zoom" data-title="Track Editor: Before" aria-label="Enlarge: Track Editor, Before">
-                                        <img src="assets/Compare_track_before.webp" width="1600" height="1190" alt="Old Track Editor with 32 universe buttons" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">32 buttons always on screen, just to pick one universe.</figcaption>
-                                </figure>
-                                <figure class="compare-shot is-after">
-                                    <h4 class="compare-state">After</h4>
-                                    <button type="button" class="compare-zoom" data-title="Track Editor: After" aria-label="Enlarge: Track Editor, After">
-                                        <img src="assets/Compare_track_after.webp" width="1600" height="1190" alt="New Track Editor with one universe number box and arrows" loading="lazy" decoding="async">
-                                    </button>
-                                    <figcaption class="compare-caption">Type a number or use the arrows. One field replaces all 32 buttons.</figcaption>
-                                </figure>
+                                <div class="compare-bar">
+                                    <button type="button" class="compare-zoom" data-title="Track Editor: Before" aria-label="Enlarge: Track Editor, Before"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                    <span class="compare-hint">Drag to compare</span>
+                                    <button type="button" class="compare-zoom" data-title="Track Editor: After" aria-label="Enlarge: Track Editor, After"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+                                </div>
+                                <div class="compare-stage">
+                                    <img src="assets/Compare_track_before.webp" width="1600" height="1190" alt="Old Track Editor with 32 universe buttons" loading="lazy" decoding="async">
+                                    <img src="assets/Compare_track_after.webp" width="1600" height="1190" alt="New Track Editor with one universe number box and arrows" loading="lazy" decoding="async">
+                                    <div class="compare-divider" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></div>
+                                    <input type="range" min="0" max="100" value="50" aria-label="Track Editor: before and after" aria-valuetext="50% before, 50% after">
+                                </div>
+                                <div class="compare-notes">
+                                    <p class="compare-caption">32 buttons always on screen, just to pick one universe.</p>
+                                    <p class="compare-caption">Type a number or use the arrows. One field replaces all 32 buttons.</p>
+                                </div>
                             </div>
                         </div>
                     </section>

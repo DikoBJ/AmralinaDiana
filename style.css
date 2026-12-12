@@ -877,17 +877,17 @@ button,
     font-weight: 600;
 }
 
-/* Both pairs share one grid cell, so the page never jumps between tabs */
+/* Both pairs share one grid cell, so the page never jumps between tabs.
+   Capped so the whole screen fits in the window while dragging. */
 .compare-pairs {
     display: grid;
+    max-width: min(100%, max(760px, 100svh));
+    margin-inline: auto;
 }
 
 .compare-pair {
     grid-area: 1 / 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    align-content: start;
+    min-width: 0;
     visibility: hidden;
 }
 
@@ -895,45 +895,136 @@ button,
     visibility: visible;
 }
 
-.compare-state {
-    font-family: var(--font-title);
-    font-weight: 400;
-    font-size: 1.8rem;
-    line-height: 1.1;
-    margin-bottom: 16px;
-}
-
-.compare-shot.is-after .compare-state {
-    color: var(--color-bg);
+/* Above the screen: enlarge the old version (left), a hint, enlarge the new one (right) */
+.compare-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    color: rgba(0,0,0,0.5);
+    font-size: 0.92rem;
 }
 
 .compare-zoom {
-    display: block;
-    width: 100%;
-    border: 0;
-    border-radius: 28px;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(0,0,0,0.14);
+    border-radius: 50%;
     background: none;
+    color: #1a1a1a;
     cursor: zoom-in;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.compare-zoom img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 0.3s ease;
+.compare-zoom:last-child {
+    color: var(--color-bg);
 }
 
 @media (hover: hover) {
-    .compare-zoom:hover img { transform: scale(1.015); }
+    .compare-zoom:hover {
+        background: var(--color-bg);
+        border-color: var(--color-bg);
+        color: #fff;
+    }
+}
+
+/* One screen: the old version on the left of the line, the new one on the right */
+.compare-stage {
+    --split: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.compare-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.compare-stage img:first-child {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.compare-stage img + img {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--split));
+}
+
+/* An invisible range input covers the screen, so dragging, tapping and
+   the arrow keys all move the line */
+.compare-stage input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: ew-resize;
+    touch-action: pan-y pinch-zoom;
+}
+
+.compare-stage input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.compare-stage input::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
+
+.compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 3px;
+    translate: -50% 0;
+    background: var(--color-cream);
+    box-shadow: 0 0 6px rgba(0,0,0,0.45);
+    pointer-events: none;
+}
+
+.compare-divider svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(36px, 5vw, 50px);
+    height: auto;
+    translate: -50% -50%;
+    padding: 6px;
+    border-radius: 50%;
+    color: var(--color-bg);
+    background: var(--color-cream);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    transition: scale 0.18s ease;
+}
+
+.compare-stage:is(:hover, :focus-within) .compare-divider svg { scale: 1.08; }
+.compare-stage:has(input:focus-visible) .compare-divider svg {
+    outline: 3px solid var(--color-bg);
+    outline-offset: 3px;
+}
+
+.compare-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 20px;
 }
 
 .compare-caption {
-    margin-top: 18px;
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.7;
     color: rgba(0,0,0,0.66);
 }
+
 
 /* Larger view */
 .image-dialog {
@@ -984,15 +1075,14 @@ button,
 
 @media (max-width: 900px) {
     .block-compare { padding-top: 80px; }
-    .compare-pair  { gap: 24px; }
+    .compare-notes { gap: 24px; }
 }
 
 @media (max-width: 600px) {
-    .compare-tabs    { margin: 32px 0 24px; }
-    .compare-pair    { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-    .compare-state   { font-size: 1.6rem; margin-bottom: 12px; }
-    .compare-caption { margin-top: 12px; }
-    .compare-zoom    { border-radius: 18px; }
+    .compare-tabs    { margin: 32px 0 16px; gap: clamp(12px, 5vw, 24px); }
+    .compare-bar     { font-size: 0.82rem; }
+    .compare-stage   { border-radius: 14px; }
+    .compare-notes   { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
     /* Taller than the screen is wide, so people can swipe sideways */
     .image-dialog-view     { width: 94vw; }
@@ -2121,5 +2211,255 @@ button,
     .back-btn {
         transition-duration: 0ms !important;
         animation-duration: 0ms !important;
+    }
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   Front page: stage light and devices that respond to the mouse
+   ════════════════════════════════════════════════════════════════ */
+
+/* Registered so the light fades between project colours instead of jumping */
+@property --light { syntax: '<color>'; inherits: true; initial-value: #469fe9; }
+@property --haze  { syntax: '<color>'; inherits: true; initial-value: #94cfff; }
+@property --shade { syntax: '<color>'; inherits: true; initial-value: #08162e; }
+
+body {
+    --light: #469fe9;
+    --haze: #94cfff;
+    --shade: #08162e;
+    --x: 0;
+    --y: 0;
+    transition: background 0.6s ease, --light 0.6s ease, --haze 0.6s ease, --shade 0.6s ease;
+}
+
+body[data-project="1"] { --light: #d580e6; --haze: #ffacce; --shade: #2b103e; }
+body[data-project="2"] { --light: #60b393; --haze: #eddb83; --shade: #041f20; }
+
+.lighting,
+.lighting::before,
+.lighting::after {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Dark edges, so the centre of the stage feels lit */
+.lighting {
+    overflow: hidden;
+    opacity: 0.92;
+    background: radial-gradient(ellipse at calc(50% + var(--x) * 4%) 50%,
+        transparent 14%,
+        color-mix(in srgb, var(--shade) 30%, transparent) 79%,
+        color-mix(in srgb, var(--shade) 62%, transparent));
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* The glow behind the devices */
+.lighting::before {
+    content: '';
+    background: radial-gradient(ellipse 51% 47% at calc(50% + var(--x) * 7%) 48%,
+        var(--light), transparent 90%);
+    opacity: 0.43; /* 70% of the first version, which felt too bright */
+}
+
+/* Two faint beams from the top corners, like stage lights */
+.lighting::after {
+    content: '';
+    background:
+        conic-gradient(from 180deg at -5% -25%, transparent 302deg, var(--light) 306deg, transparent 317deg, var(--light) 319deg, transparent 324deg),
+        conic-gradient(from 180deg at 105% -32%, transparent 29deg, var(--haze) 35deg, transparent 41deg, var(--haze) 48deg, transparent 59deg);
+    filter: blur(24px);
+    opacity: 0.1;
+    -webkit-mask-image: linear-gradient(#000 0%, transparent 85%);
+    mask-image: linear-gradient(#000 0%, transparent 85%);
+    transform: translateX(calc(var(--x) * 2vw));
+}
+
+/* The case study pages have their own backgrounds */
+.expanded .lighting {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Devices: 3D, tilt toward the mouse, the side ones turn toward the centre */
+.slide-devices {
+    perspective: 1200px;
+}
+
+.device {
+    overflow: visible;
+    transition: rotate 0.7s cubic-bezier(.22, .74, .18, 1),
+                scale 0.6s cubic-bezier(.22, .74, .18, 1),
+                filter 0.7s ease,
+                opacity 0.45s ease;
+}
+
+.device img {
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1.6vw 1.35vw rgba(0,0,0,0.33));
+    transform: perspective(1200px) rotateY(calc(var(--x) * -6deg)) rotateX(calc(var(--y) * 5deg));
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.slide.is-prev .device { rotate: y 29deg; }
+.slide.is-next .device { rotate: y -29deg; }
+
+.slide:not(.is-active) .device {
+    filter: saturate(0.88) brightness(0.77);
+    opacity: 0.82;
+}
+
+/* A new project's device lands softly when it becomes the main one */
+.horizontal-scroll-section:not(.expanded) .slide.is-active .device {
+    animation: device-land 0.82s cubic-bezier(.22, .74, .18, 1);
+}
+
+@keyframes device-land {
+    from { translate: 0 4%; scale: 0.93; }
+    to   { translate: 0 0; scale: 1; }
+}
+
+/* On the opening screen only the devices take clicks: the side ones bring
+   their project forward, the middle one opens the case study */
+.horizontal-scroll-section:not(.expanded) .slide {
+    pointer-events: none;
+}
+
+.horizontal-scroll-section:not(.expanded) .slide:not(.is-far) .device {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .horizontal-scroll-section:not(.expanded) .slide.is-active .device:hover { scale: 1.027; }
+    .horizontal-scroll-section:not(.expanded) .slide:not(.is-active) .device:hover {
+        scale: 1.08;
+        filter: none;
+        opacity: 1;
+    }
+    .slide.is-prev .device:hover { rotate: y 18deg; }
+    .slide.is-next .device:hover { rotate: y -18deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .device,
+    .lighting {
+        transition-duration: 0ms !important;
+        animation: none !important;
+    }
+    .device img,
+    .lighting::before,
+    .lighting::after {
+        transform: none !important;
+    }
+}
+
+/* Only the main project's title is shown; the side ones fade out instead of
+   being cut off at the screen edges */
+.slide-header {
+    transition: opacity 0.45s ease;
+}
+
+.horizontal-scroll-section:not(.expanded) .slide:not(.is-active) .slide-header {
+    opacity: 0;
+}
+
+/* A thin solid line between the dots instead of the dotted one */
+.pagination-line {
+    border-top: 1px solid color-mix(in srgb, var(--color-cream) 45%, transparent);
+}
+
+/* Reflection sections ("What I'd do differently", "Two years later"):
+   a dark tint of the project's colour, with labels, arrow and bullets in its accent */
+.slide[data-index="1"] .block-retrospective { --night: #28172f; --accent: #ffbad7; --cream: #fff0eb; }
+.slide[data-index="2"] .block-retrospective { --night: #0a2722; --accent: #ede694; --cream: #fff5da; }
+
+.slide[data-index] .block-retrospective {
+    background: var(--night, #050505);
+    color: var(--cream, #f5f0eb);
+}
+
+.slide[data-index] .block-retrospective .block-heading {
+    color: var(--cream, #f5f0eb);
+}
+
+.slide[data-index] .block-retrospective :is(.block-text, .retro-card-text, .retro-changes-list li) {
+    color: color-mix(in srgb, var(--cream, #f5f0eb) 84%, var(--night, #050505));
+}
+
+.slide[data-index] .block-retrospective .retro-changes {
+    background: color-mix(in srgb, var(--accent, #ADBC9F) 10%, var(--night, #050505));
+    border-color: color-mix(in srgb, var(--accent, #ADBC9F) 35%, transparent);
+}
+
+.slide[data-index] .block-retrospective :is(.retro-changes-label, .retro-card-label, .retro-arrow) {
+    color: var(--accent, #ADBC9F);
+}
+
+.slide[data-index] .block-retrospective .retro-changes-list li::before {
+    background: var(--accent, #ADBC9F);
+}
+
+/* The footer under the reflection section takes the same colours,
+   so the bottom of the page reads as one block */
+.slide[data-index="1"] .case-end { --night: #28172f; --accent: #ffbad7; --cream: #fff0eb; }
+.slide[data-index="2"] .case-end { --night: #0a2722; --accent: #ede694; --cream: #fff5da; }
+
+.slide:is([data-index="1"], [data-index="2"]) .case-end {
+    background: var(--night);
+    color: var(--cream);
+}
+
+.slide:is([data-index="1"], [data-index="2"]) .case-end-about {
+    border-bottom-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.slide:is([data-index="1"], [data-index="2"]) .case-end-about p {
+    color: color-mix(in srgb, var(--cream) 84%, var(--night));
+}
+
+.slide:is([data-index="1"], [data-index="2"]) .case-end-label {
+    color: var(--accent);
+}
+
+@media (hover: hover) {
+    .slide:is([data-index="1"], [data-index="2"]) .case-end a:hover {
+        color: var(--accent);
+    }
+}
+
+/* Console's dark bottom (design system section and footer) in navy with peach,
+   to match the coloured endings of Encolor and Den Burg */
+.slide[data-index="0"] :is(.block-design-system, .case-end) { --night: #0e1e37; --accent: #ffcb98; --cream: #fff2df; }
+
+.slide[data-index="0"] :is(.block-design-system, .case-end) {
+    background: var(--night);
+    color: var(--cream);
+}
+
+.slide[data-index="0"] .block-design-system .block-heading {
+    color: var(--cream);
+}
+
+.slide[data-index="0"] .block-design-system .block-text,
+.slide[data-index="0"] .case-end-about p {
+    color: color-mix(in srgb, var(--cream) 84%, var(--night));
+}
+
+.slide[data-index="0"] :is(.ds-card-label, .case-end-label) {
+    color: var(--accent);
+}
+
+.slide[data-index="0"] .case-end-about {
+    border-bottom-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+@media (hover: hover) {
+    .slide[data-index="0"] .case-end a:hover {
+        color: var(--accent);
     }
 }

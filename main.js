@@ -42,6 +42,8 @@
     function applyBg(index) {
         const c = bgColors[index];
         document.body.style.background = `rgb(${c.rgb.join(',')})`;
+        // Picks the stage light colours for this project (see style.css)
+        document.body.dataset.project = String(index);
         document.documentElement.style.setProperty('--read-more-color', readMoreColors[index]);
     }
 
@@ -312,6 +314,48 @@
     showProject(Math.max(0, projectInAddress()));
     syncToAddress();
 
+    // Click a side device to bring that project forward; click the middle one to open it
+    slides.forEach((slide, i) => {
+        const device = slide.querySelector('.device');
+        if (!device) return;
+        device.addEventListener('click', () => {
+            if (locked || expanded) return;
+            if (i === current) {
+                openProject();
+                return;
+            }
+            locked = true;
+            goTo(i);
+            setTimeout(() => { locked = false; }, LOCK_DURATION);
+        });
+    });
+
+    // The devices and the light lean gently toward the mouse.
+    // --x and --y run from -1 to 1 and ease toward the pointer.
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0, tiltFrame = 0;
+
+    function easeTilt() {
+        mouseX += (targetX - mouseX) * 0.1;
+        mouseY += (targetY - mouseY) * 0.1;
+        document.body.style.setProperty('--x', mouseX.toFixed(3));
+        document.body.style.setProperty('--y', mouseY.toFixed(3));
+        const moving = Math.abs(targetX - mouseX) + Math.abs(targetY - mouseY) > 0.004;
+        tiltFrame = moving ? requestAnimationFrame(easeTilt) : 0;
+    }
+
+    section.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || reducedMotion.matches || expanded) return;
+        targetX = e.clientX / innerWidth * 2 - 1;
+        targetY = e.clientY / innerHeight * 2 - 1;
+        if (!tiltFrame) easeTilt();
+    });
+
+    section.addEventListener('pointerleave', () => {
+        targetX = targetY = 0;
+        if (!tiltFrame) easeTilt();
+    });
+
     readMoreBtn.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let the browser open a new tab or window
         e.preventDefault();
@@ -530,10 +574,22 @@
         });
     });
 
-    // Before / after: the tabs switch between the two screens
+    // Before / after: drag the line across the screen; the tabs switch screens
     document.querySelectorAll('.block-compare').forEach((block) => {
         const tabs = block.querySelectorAll('.compare-tab');
         const pairs = block.querySelectorAll('.compare-pair');
+        pairs.forEach((pair) => {
+            const stage = pair.querySelector('.compare-stage');
+            const range = stage && stage.querySelector('input');
+            if (!range) return;
+            const update = () => {
+                const before = range.valueAsNumber;
+                stage.style.setProperty('--split', `${before}%`);
+                range.setAttribute('aria-valuetext', `${before}% before, ${100 - before}% after`);
+            };
+            range.addEventListener('input', update);
+            update();
+        });
         tabs.forEach((tab, i) => {
             tab.addEventListener('click', () => {
                 tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
@@ -542,14 +598,15 @@
         });
     });
 
-    // Before / after: click a screen to see it larger
+    // Before / after: "Before" and "After" open that screen larger
     const dialogView = imageDialog.querySelector('.image-dialog-view');
     const dialogImage = dialogView.querySelector('img');
     const dialogTitle = imageDialog.querySelector('.image-dialog-title');
 
     document.querySelectorAll('.compare-zoom').forEach((zoom) => {
         zoom.addEventListener('click', () => {
-            const image = zoom.querySelector('img');
+            const images = zoom.closest('.compare-pair').querySelectorAll('.compare-stage img');
+            const image = images[zoom.matches(':first-child') ? 0 : 1];
             dialogImage.src = image.src;
             dialogImage.alt = image.alt;
             dialogTitle.textContent = zoom.dataset.title;
