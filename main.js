@@ -5,7 +5,6 @@
     const readMoreBtn = document.querySelector('.read-more-btn');
     const backBtn = document.querySelector('.back-btn');
     const slides = document.querySelectorAll('.slide');
-    const imageDialog = document.querySelector('.image-dialog');
     const totalSlides = slides.length;
 
     let current = 0;
@@ -19,25 +18,25 @@
 
     const descriptions = [
         `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
-        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`,
-        `Hotel Texel Den Burg, redesigned by me and built together with a developer on&nbsp;my&nbsp;team.`
+        `The support website for manuals and downloads, and Purple Cloud, the portal for devices and repairs.`,
+        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
     ];
 
     const bgColors = [
         { rgb: [14, 65, 97] },
-        { rgb: [107, 74, 110] },
-        { rgb: [26, 61, 46] }
+        { rgb: [90, 30, 38] },
+        { rgb: [107, 74, 110] }
     ];
 
     // Each project has its own address, e.g. amralinadiana.com/#console
     const projects = [
         { slug: 'console', name: 'Console' },
-        { slug: 'encolor', name: 'Encolor' },
-        { slug: 'den-burg', name: 'Den Burg' }
+        { slug: 'support', name: 'Support' },
+        { slug: 'encolor', name: 'Encolor' }
     ];
     const homeTitle = document.title;
 
-    const readMoreColors = ['#0e4161', '#6b4a6e', '#1a3d2e'];
+    const readMoreColors = ['#0e4161', '#5a1e26', '#6b4a6e'];
 
     function applyBg(index) {
         const c = bgColors[index];
@@ -111,6 +110,7 @@
 
     function goTo(index) {
         if (expanded) return;
+        section.classList.remove('is-opening');
         const next = ((index % totalSlides) + totalSlides) % totalSlides;
         if (next === current) return;
         showProject(next);
@@ -161,7 +161,7 @@
             }
         }
 
-        // Dark blocks (design-system on Console, retrospective on Texel/Encolor) need a white icon
+        // Dark blocks (design-system on Console, retrospective on Encolor/Support) need a white icon
         const isDarkBlock = blockAtBtn && (
             blockAtBtn.classList.contains('block-design-system') ||
             blockAtBtn.classList.contains('block-retrospective') ||
@@ -203,8 +203,8 @@
 
     // Go straight from one open project to another
     function switchProject(index) {
-        if (imageDialog.open) imageDialog.close();
         slides[current].classList.remove('active-detail');
+        resetReveal(slides[current]);
         expanded = false;
 
         // Change the colour at once instead of fading from the previous project
@@ -220,7 +220,6 @@
         if (!expanded || closing) return;
         closing = true;
         document.title = homeTitle;
-        if (imageDialog.open) imageDialog.close();
 
         section.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -230,6 +229,7 @@
             section.classList.remove('expanded');
             const activeSlide = slides[current];
             activeSlide.classList.remove('active-detail');
+            resetReveal(activeSlide);
             backBtn.classList.remove('on-dark', 'on-dark-block', 'is-tucked');
             updateSlideStates();
             // The button is still hidden on this frame, so hand focus back just after
@@ -313,6 +313,12 @@
 
     showProject(Math.max(0, projectInAddress()));
     syncToAddress();
+
+    // On opening, the products start together in the middle and move out to their places
+    if (!expanded && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        section.classList.add('is-opening');
+        setTimeout(() => section.classList.remove('is-opening'), 1700);
+    }
 
     // Click a side device to bring that project forward; click the middle one to open it
     slides.forEach((slide, i) => {
@@ -500,7 +506,6 @@
     });
 
     window.addEventListener('keydown', (e) => {
-        if (imageDialog.open) return; // Escape closes the larger image first
         if (expanded) {
             if (e.key === 'Escape') closeProject();
             return;
@@ -590,38 +595,61 @@
             range.addEventListener('input', update);
             update();
         });
+        const count = block.querySelector('.compare-count');
         tabs.forEach((tab, i) => {
             tab.addEventListener('click', () => {
                 tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
                 pairs.forEach((pair, k) => pair.classList.toggle('is-current', k === i));
+                if (count) count.textContent = `${i + 1} of ${tabs.length} screens`;
             });
         });
     });
 
-    // Before / after: "Before" and "After" open that screen larger
-    const dialogView = imageDialog.querySelector('.image-dialog-view');
-    const dialogImage = dialogView.querySelector('img');
-    const dialogTitle = imageDialog.querySelector('.image-dialog-title');
-
-    document.querySelectorAll('.compare-zoom').forEach((zoom) => {
-        zoom.addEventListener('click', () => {
-            const images = zoom.closest('.compare-pair').querySelectorAll('.compare-stage img');
-            const image = images[zoom.matches(':first-child') ? 0 : 1];
-            dialogImage.src = image.src;
-            dialogImage.alt = image.alt;
-            dialogTitle.textContent = zoom.dataset.title;
-            imageDialog.showModal();
-            dialogView.scrollTo(0, 0);
+    // "From idea to live": when the timeline comes into view, a line draws
+    // from left to right and each step appears as the line reaches it
+    const timelines = document.querySelectorAll('.process-timeline');
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+        const playTimeline = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-playing');
+                playTimeline.unobserve(entry.target);
+            });
+        }, { threshold: 0.35 });
+        timelines.forEach((timeline) => {
+            const steps = timeline.querySelectorAll('.process-step');
+            timeline.style.setProperty('--n', steps.length);
+            steps.forEach((step, i) => step.style.setProperty('--i', i));
+            timeline.classList.add('is-waiting');
+            playTimeline.observe(timeline);
         });
-    });
+    }
 
-    imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => imageDialog.close());
-    imageDialog.addEventListener('click', (e) => {
-        if (e.target === imageDialog) imageDialog.close();
-    });
+    // Case pages: each part fades up as it scrolls into view, top to bottom.
+    // The process timeline is left out, because it has its own animation.
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+        const revealItems = document.querySelectorAll(
+            '.detail-block > :not(.process-timeline, .retro-grid), .retro-grid > *, .case-end > *'
+        );
+        const showItems = new IntersectionObserver((entries) => {
+            // Parts that come into view together appear one after another
+            entries
+                .filter((entry) => entry.isIntersecting && !entry.target.classList.contains('is-shown'))
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+                    || a.boundingClientRect.left - b.boundingClientRect.left)
+                .forEach((entry, k) => {
+                    entry.target.style.setProperty('--reveal-delay', `${Math.min(k, 4) * 110}ms`);
+                    entry.target.classList.add('is-shown');
+                });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        revealItems.forEach((item) => {
+            item.classList.add('reveal');
+            showItems.observe(item);
+        });
+    }
 
-    // Scrolling or swiping on the larger image must not close the case study
-    ['wheel', 'touchstart', 'touchend'].forEach((type) => {
-        imageDialog.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
-    });
+    // Hide a closed case's parts again, so they fade up the next time it opens
+    function resetReveal(slide) {
+        slide.querySelectorAll('.reveal.is-shown').forEach((item) => item.classList.remove('is-shown'));
+    }
 })();
