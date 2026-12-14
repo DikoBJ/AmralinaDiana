@@ -34,8 +34,7 @@ button,
 .read-more-btn,
 .pagination-dot,
 .corner-icon,
-.back-btn,
-.nav-arrow {
+.back-btn {
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
@@ -760,14 +759,17 @@ button,
 
 .block-about-intro { max-width: 640px; }
 
-/* The Encolor screens with their arrows */
-.screens {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 60px;
-    margin-top: 72px;
-    padding-left: 15px; /* the screens at the back stick out on the left */
+/* The Encolor screens: one tablet at a time, picked with the tabs */
+.screen-single img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* One line under each Encolor screen, in the same style as the before/after captions */
+.screen-single .compare-caption {
+    margin-top: 20px;
 }
 
 .block-about-icon {
@@ -778,89 +780,6 @@ button,
     opacity: 0.06;
 }
 
-.block-nav-arrows {
-    display: flex;
-    gap: 12px;
-}
-
-.nav-arrow {
-    width: 112px;
-    height: 112px;
-    border: 1px solid rgba(0,0,0,0.15);
-    border-radius: 12px;
-    background: transparent;
-    color: #1a1a1a;
-    font-family: var(--font-sans);
-    font-size: 2rem;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.nav-arrow:hover {
-    background: rgba(0,0,0,0.04);
-}
-
-.nav-arrow.is-disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    pointer-events: none;
-}
-
-.ipad-stack {
-    position: relative;
-    width: 100%;
-    max-width: 740px;
-    aspect-ratio: 8971 / 6672;
-}
-
-.ipad-mockup {
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    overflow: hidden;
-    background: transparent;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-16%, -16%) scale(0.72);
-    transform-origin: center center;
-    transition: transform 600ms cubic-bezier(.4, 0, .2, 1),
-                opacity 450ms ease;
-    will-change: transform, opacity;
-    z-index: 0;
-}
-
-.ipad-mockup.pos-front {
-    transform: translate(0%, 0%) scale(1);
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 3;
-}
-
-.ipad-mockup.pos-mid {
-    transform: translate(-4%, -4%) scale(0.94);
-    opacity: 1;
-    z-index: 2;
-}
-
-.ipad-mockup.pos-back {
-    transform: translate(-8%, -8%) scale(0.88);
-    opacity: 1;
-    z-index: 1;
-}
-
-.ipad-mockup.pos-behind {
-    transform: translate(-16%, -16%) scale(0.72);
-    opacity: 0;
-    z-index: 0;
-}
-
-.ipad-mockup img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-}
 
 
 /* ── Block: Before / after ── */
@@ -1684,15 +1603,6 @@ button,
         width: 100%;
     }
 
-    /* The arrows go below the Encolor screens */
-    .screens {
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
-        margin-top: 56px;
-        padding-left: 0;
-    }
-
     .block-about-icon {
         display: none;
     }
@@ -1710,12 +1620,6 @@ button,
         gap: 16px;
     }
 
-    .nav-arrow {
-        width: 72px;
-        height: 72px;
-        font-size: 1.6rem;
-    }
-    .block-nav-arrows { margin-top: 40px; }
 
     /* Process timeline → vertical */
     .block-process { gap: 56px; }
@@ -1854,32 +1758,6 @@ button,
         height: 180px;
     }
 
-    /* iPad stack nav arrows — smaller and centered below */
-    .nav-arrow {
-        width: 64px;
-        height: 64px;
-        font-size: 1.25rem;
-        border-radius: 10px;
-    }
-    .block-nav-arrows {
-        margin-top: 24px;
-        gap: 12px;
-    }
-
-    /* iPad stack — trim the peek so it doesn't spill into page padding */
-    .ipad-stack {
-        max-width: 88%;
-        margin: 0 auto;
-    }
-    .ipad-mockup.pos-mid {
-        transform: translate(-3%, -3%) scale(0.95);
-    }
-    .ipad-mockup.pos-back {
-        transform: translate(-6%, -6%) scale(0.9);
-    }
-    .ipad-mockup.pos-behind {
-        transform: translate(-10%, -10%) scale(0.78);
-    }
 
     /* Colors — wrap cleanly, smaller swatches */
     .block-colors {
@@ -2007,11 +1885,6 @@ button,
         height: 64px;
     }
 
-    .nav-arrow {
-        width: 56px;
-        height: 56px;
-        font-size: 1.1rem;
-    }
 
     /* Typography card rows tighten so they don't wrap weirdly */
     .ds-type-h1 { font-size: 1.3rem; }
@@ -2115,10 +1988,8 @@ button,
 @media (prefers-reduced-motion: reduce) {
     .slide,
     .slide-devices,
-    .ipad-mockup,
     .case-end-name svg,
     .read-more-btn,
-    .nav-arrow,
     .pagination-dot,
     .corner-icon,
     .back-btn {
@@ -2290,6 +2161,7 @@ body[data-project="1"] { --light: #e2585f; --haze: #ffb3a8; --shade: #1f0609; }
    a dark tint of the project's colour, with labels, arrow and bullets in its accent */
 .slide[data-index="2"] .block-retrospective { --night: #28172f; --accent: #ffbad7; --cream: #fff0eb; }
 .slide[data-index="1"] .block-retrospective { --night: #24090d; --accent: #ffb3b0; --cream: #fff0ee; }
+.slide[data-index="0"] .block-retrospective { --night: #0e1e37; --accent: #ffcb98; --cream: #fff2df; }
 
 .slide[data-index] .block-retrospective {
     background: var(--night, #050505);
@@ -2581,10 +2453,6 @@ body[data-project="1"] { --light: #e2585f; --haze: #ffb3a8; --shade: #1f0609; }
 .retro-grid.is-story .retro-card {
     padding: 36px 32px;
     gap: 16px;
-}
-
-.retro-grid.is-story .retro-card:last-child {
-    grid-column: 1 / -1;
 }
 
 @media (max-width: 900px) {

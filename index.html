@@ -21,7 +21,7 @@
 
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=20261214">
+    <link rel="stylesheet" href="style.css?v=20261214e">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aboreto&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -87,11 +87,12 @@
                     <!-- Block: Before / after -->
                     <section class="detail-block block-compare">
                         <h3 class="block-heading">Familiar, but clearer.</h3>
-                        <p class="block-text">Every lighting controller had its own software, and even the team that built it struggled to find things. I kept the layout lighting programmers already know, and made it easier to find, read and use.</p>
+                        <p class="block-text">Lighting control software for theatres, arenas and live events. The company has 17 lighting controllers, each with its own software. The screens were small and cluttered, and even the team that built them struggled to find things.</p>
+                        <p class="block-text">I proposed a redesign built as one shared system: one design in Figma and one component library in React. Six controllers are in the redesign so far. Lighting programmers rely on the software they know, so I kept the familiar layout and made everything easier to find, read and use.</p>
                         <dl class="facts">
                             <div><dt>Role</dt><dd>Design engineer</dd></div>
                             <div><dt>Worked with</dt><dd>Product owner, developers</dd></div>
-                            <div><dt>When</dt><dd>2026 to now</dd></div>
+                            <div><dt>When</dt><dd>2026 to 2027</dd></div>
                             <div><dt>Tools</dt><dd>Figma, React, Storybook</dd></div>
                         </dl>
                         <div class="compare-switch">
@@ -145,34 +146,34 @@
                     <!-- Block: Process -->
                     <section class="detail-block block-process">
                         <div class="block-process-intro">
-                            <h3 class="block-heading">From research to handoff.</h3>
-                            <p class="block-text">Lighting control software for theatres, arenas, and live events. Here's how it came together.</p>
+                            <h3 class="block-heading">One system, six controllers.</h3>
+                            <p class="block-text">What I kept, what I changed, and why.</p>
                         </div>
                         <ol class="process-timeline">
                             <li class="process-step">
                                 <span class="process-step-num">01</span>
-                                <h4 class="process-step-title">Research</h4>
-                                <p class="process-step-text">I watched the team use the software day to day. The UI was small and cluttered. Even the people who built it struggled to find things. That told me the problem wasn’t the people, it was the interface. So I proposed a full redesign.</p>
+                                <h4 class="process-step-title">Keep the layout</h4>
+                                <p class="process-step-text">I watched the team use the software and went to a trade show to see how others design it. Almost everyone used the same layout, and programmers are used to it. So I kept it, and worked on what made it hard to use: small type and weak contrast.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">02</span>
-                                <h4 class="process-step-title">Benchmark</h4>
-                                <p class="process-step-text">I went to a trade show to see how other companies design similar software. I was surprised that almost everyone had the same layout. Lighting programmers are used to it, so I kept it. I focused on what I could actually make better: making info easier to read and easier to program with. That meant working a lot on typography and contrast.</p>
+                                <h4 class="process-step-title">Drop the first idea</h4>
+                                <p class="process-step-text">My first prototype looked like an agency portfolio, with big blocks and big letters. Showing it to the product owner, I saw it was too far from what programmers know. I simplified it, and after three rounds the design, colours and type were approved.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">03</span>
-                                <h4 class="process-step-title">UI Design</h4>
-                                <p class="process-step-text">My first prototype looked beautiful, but it was too far from what lighting programmers are used to. I caught this myself while showing it to the product owner. So I simplified it. The second version fit the audience much better. After 3 rounds, the final design, colours and typography were approved.</p>
+                                <h4 class="process-step-title">Build shared pages once</h4>
+                                <p class="process-step-text">Each of the six has a Home, Settings, Monitor and About page, so I made their parts into shared components. The other pages differ per controller. I designed those one by one, and reused a page where two controllers need the same one.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">04</span>
-                                <h4 class="process-step-title">Design System</h4>
-                                <p class="process-step-text">This design is used across 6 different software products, so I built a design system with every reusable component. I also taught the product owner to use it in Figma. Now he builds his own ideas with it.</p>
+                                <h4 class="process-step-title">Less on the phone</h4>
+                                <p class="process-step-text">On a phone you check the status or make a quick change. Detailed programming stays on bigger screens. So the phone has no playback page, and the Console and Track pages are cut down to fit.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">05</span>
-                                <h4 class="process-step-title">Handoff</h4>
-                                <p class="process-step-text">I didn’t stop at the designs. I also took care of the component library. I added every reusable component from Figma and tested it in Storybook. I still maintain it, and I update it whenever the design document changes. The new design is being rolled out now, starting with the latest products.</p>
+                                <h4 class="process-step-title">Design to code</h4>
+                                <p class="process-step-text">With another developer, I built the library in code: all the colours, spacing and type styles, many of the components, and their Storybook stories. I still maintain it, and update it whenever the Figma design changes.</p>
                             </li>
                         </ol>
                     </section>
@@ -222,7 +223,7 @@
                         </div>
                         <div class="block-colors-right">
                             <h3 class="block-heading">Dark for a reason.</h3>
-                            <p class="block-text">Lighting professionals work in booths, backstage and dimmed control rooms. A bright screen is hard on the eyes there. So Console is dark and built around a small set of colours. Every colour has a purpose. Instead of adding more, I made shades of them.</p>
+                            <p class="block-text">Lighting professionals work in booths, backstage and dimmed control rooms. A bright screen is hard on the eyes there, so Console is dark and uses a small set of colours. Blue marks the main actions. Red and yellow are the loudest colours on a dark screen, so I save them for what you must not miss: errors, warnings and the playback buttons. Instead of adding colours, I made shades of them.</p>
                         </div>
                     </section>
 
@@ -230,7 +231,7 @@
                     <section class="detail-block block-design-system">
                         <div class="ds-left">
                             <h3 class="block-heading">Nothing left to default.</h3>
-                            <p class="block-text">The same components scale from a phone screen to a full control panel. It feels the same on every screen, so nobody has to relearn it.</p>
+                            <p class="block-text">Colours, spacing, type and components are defined once, in Figma and in code. Every redesigned controller is built from them, from a phone screen to a full control panel, so nobody has to relearn anything.</p>
                         </div>
                         <div class="ds-right">
                             <div class="ds-cards">
@@ -329,6 +330,17 @@
                             </div>
                         </div>
                     </section>
+                    <section class="detail-block block-retrospective">
+                        <div class="retro-intro">
+                            <h3 class="block-heading">How it went.</h3>
+                        </div>
+                        <div class="retro-grid">
+                            <article class="retro-card">
+                                <span class="retro-card-label">Result</span>
+                                <p class="retro-card-text">Three controllers already run the new design, and the other three follow in 2027. Lighting programmers who use it say they like it. I taught the product owner to use the design system in Figma, and now he builds his own ideas with it.</p>
+                            </article>
+                        </div>
+                    </section>
                     <footer class="case-end">
                         <div class="case-end-about">
                             <div>
@@ -377,7 +389,7 @@
                 <div class="detail-sections">
                     <section class="detail-block block-compare">
                         <h3 class="block-heading">After the sale.</h3>
-                        <p class="block-text">Two separate products that work together. The support section of the main website is where anyone finds manuals, software, videos and marketing materials. Purple Cloud is a portal for customers: they see their registered devices, whether each one is on or off, how a repair is going, and where to ask for help.</p>
+                        <p class="block-text">Two products, one website. The support section is where anyone finds manuals, software, videos and marketing materials. Purple Cloud is a separate portal inside the website, for customers: they see their registered devices, whether each one is on or off, how a repair is going, and where to ask for help.</p>
                         <p class="block-text">I designed both and built the front end in React. Purple Cloud is live. The new support website is on a test site, waiting for its public launch.</p>
                         <dl class="facts">
                             <div><dt>Role</dt><dd>Design and front end</dd></div>
@@ -388,7 +400,7 @@
                         <div class="compare-switch">
                             <div class="compare-tabs">
                                 <button type="button" class="compare-tab" aria-pressed="true">Support</button>
-                                <button type="button" class="compare-tab" aria-pressed="false">Manuals</button>
+                                <button type="button" class="compare-tab" aria-pressed="false">Contact form</button>
                                 <span class="compare-tabs-divider" aria-hidden="true"></span>
                                 <button type="button" class="compare-tab" aria-pressed="false">Cloud repairs</button>
                                 <button type="button" class="compare-tab" aria-pressed="false">Cloud account</button>
@@ -410,14 +422,14 @@
                             </div>
                             <div class="compare-pair">
                                 <div class="compare-stage">
-                                    <img src="assets/Compare_manuals_before.jpg" width="1600" height="1026" alt="Old manuals page where the list starts below a large photo and five icons" loading="lazy" decoding="async">
-                                    <img src="assets/Compare_manuals_after.jpg" width="1600" height="1026" alt="New manuals page with search, current manuals first and discontinued ones below" loading="lazy" decoding="async">
+                                    <img src="assets/Compare_contact_before.jpg" width="1600" height="1026" alt="Old contact form in the page footer, with name, email, message and a sum to solve" loading="lazy" decoding="async">
+                                    <img src="assets/Compare_contact_after.jpg" width="1600" height="1026" alt="New Still need help page with a search field and a form for name, phone, organisation, a file and the product" loading="lazy" decoding="async">
                                     <div class="compare-divider" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></div>
-                                    <input type="range" min="0" max="100" value="50" aria-label="Manuals: before and after" aria-valuetext="50% before, 50% after">
+                                    <input type="range" min="0" max="100" value="50" aria-label="Contact form: before and after" aria-valuetext="50% before, 50% after">
                                 </div>
                                 <div class="compare-notes">
-                                    <p class="compare-caption">You scroll past a photo and five icons before the list starts. Old and current manuals are mixed together.</p>
-                                    <p class="compare-caption">The list starts right away, with search. Current manuals come first, and discontinued ones move to a greyed-out list below.</p>
+                                    <p class="compare-caption">A small form in the page footer: name, email, a message and a sum to solve. Nothing about which product you need help with.</p>
+                                    <p class="compare-caption">A page of its own for asking for help, with search at the top, so you may find the answer before you write in. Besides name and email, you can add a phone number, your organisation, a file and the product it is about.</p>
                                 </div>
                             </div>
                             <div class="compare-pair">
@@ -449,7 +461,7 @@
                     <section class="detail-block block-process">
                         <div class="block-process-intro">
                             <h3 class="block-heading">From old pages to new.</h3>
-                            <p class="block-text">How the new support website came together.</p>
+                            <p class="block-text">The support website.</p>
                         </div>
                         <ol class="process-timeline">
                             <li class="process-step">
@@ -460,63 +472,50 @@
                             <li class="process-step">
                                 <span class="process-step-num">02</span>
                                 <h4 class="process-step-title">One front door</h4>
-                                <p class="process-step-text">With our marketing colleague, I sorted everything into one support page with eleven sections, grouped by type: manuals, software, datasheets and so on. Each has a one-line description, so you know where to click before you click. Search sits at the top of every page, and "Still need help?" is never far away.</p>
+                                <p class="process-step-text">The structure came from our marketing colleague's research: one support page with eleven sections, grouped by type, such as manuals, software and datasheets. I designed and built it, with search at the top of every page and "Still need help?" never far away.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">03</span>
                                 <h4 class="process-step-title">Current first</h4>
-                                <p class="process-step-text">Manuals for discontinued products move to their own greyed-out list, so the ones people need now are on top. Software is grouped by iOS, macOS and Windows. Distributors use the manuals and marketing materials most, and VP is in close contact with them. They're really happy with the new search and the clearer order.</p>
+                                <p class="process-step-text">Manuals for discontinued products move to their own greyed-out list. People still own those products, so the manuals stay, but the ones most people need now come first. Software is grouped by iOS, macOS and Windows.</p>
                             </li>
                         </ol>
                     </section>
                     <section class="detail-block block-process">
                         <div class="block-process-intro">
                             <h3 class="block-heading">A clearer Cloud.</h3>
-                            <p class="block-text">Purple Cloud is live. Here's how the new version came together.</p>
+                            <p class="block-text">The customer portal.</p>
                         </div>
                         <ol class="process-timeline">
                             <li class="process-step">
                                 <span class="process-step-num">01</span>
                                 <h4 class="process-step-title">The problem</h4>
-                                <p class="process-step-text">Purple Cloud is a separate portal, not part of the website. Customers see their registered devices, backups and repairs there, and the support team works in it too. The screens were hard to follow and users got confused. Some data didn't show properly, because the portal was never tested on different screen sizes.</p>
+                                <p class="process-step-text">Customers manage their registered devices and repairs here, and the support team works in it too. The screens were hard to follow, and users got confused. Some data didn't show properly, because the portal was never tested on different screen sizes.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">02</span>
                                 <h4 class="process-step-title">New look</h4>
-                                <p class="process-step-text">I gave it a whole new look. The most important pages come first, the type and contrast are stronger, and the main action button stands out. The product owner asked me to keep the layout. I thought changing it would make some pages stronger, but I worked within it.</p>
+                                <p class="process-step-text">The product owner asked me to keep the layout, so I changed everything inside it. The most important pages come first in the menu, the type and contrast are stronger, and the main action button stands out. I thought a new layout would make some pages stronger, but I worked within his.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">03</span>
-                                <h4 class="process-step-title">The result</h4>
-                                <p class="process-step-text">After the redesign, the support team came to me: they get fewer support requests, and the portal is much easier for them to use. They find things quickly.</p>
+                                <h4 class="process-step-title">Every screen size</h4>
+                                <p class="process-step-text">I tested every page on every screen size and added breakpoints for the text and layout, so the data shows properly whatever the screen.</p>
                             </li>
                         </ol>
                     </section>
                     <section class="detail-block block-retrospective">
                         <div class="retro-intro">
                             <h3 class="block-heading">How it went.</h3>
-                            <p class="block-text">The whole project, from the old pages to the result.</p>
                         </div>
                         <div class="retro-grid is-story">
                             <article class="retro-card">
-                                <span class="retro-card-label">Situation · 2025</span>
-                                <p class="retro-card-text">On the support website, manuals were hard to find and there was no search. Purple Cloud was hard to follow: users got confused, and some data didn't show properly on different screen sizes.</p>
-                            </article>
-                            <article class="retro-card">
-                                <span class="retro-card-label">Task</span>
-                                <p class="retro-card-text">Redesign both products and build their front end in React, with the product owner and a marketing colleague. A full-stack colleague built the back end.</p>
-                            </article>
-                            <article class="retro-card">
-                                <span class="retro-card-label">Action</span>
-                                <p class="retro-card-text">On the website: one support page with eleven sections, search on every page, and current manuals first. In Purple Cloud: the most important pages first, stronger type and contrast, and a main button that stands out, within the layout the product owner wanted to keep.</p>
-                            </article>
-                            <article class="retro-card">
                                 <span class="retro-card-label">Result</span>
-                                <p class="retro-card-text">Purple Cloud is live. The support team gets fewer support requests and finds things quickly. Distributors are really happy with the new search and the clearer order. The new website is waiting for its public launch.</p>
+                                <p class="retro-card-text">The support team came to me to say they get fewer support requests, and that the portal is much easier for them: they find things quickly. Distributors use the manuals and marketing materials most, and VP is in close contact with them. They're really happy with the new search and the clearer order.</p>
                             </article>
                             <article class="retro-card">
                                 <span class="retro-card-label">Reflection · 2026</span>
-                                <p class="retro-card-text">The product owner chose another version of a list on the website, so I deleted mine. Two weeks later he said my first version might work better, and we went with it. Recreating it took an extra week, and I told him honestly how long I needed. Now I keep every version, even after a decision is made.</p>
+                                <p class="retro-card-text">My first design for the software page was a full design, not a draft. The product owner wanted it changed completely, so I made a new one and deleted the first, sure we wouldn't need it. After the new version was already built, he asked for the first one back: it had been the best version after all. I had to recreate it, and I told him honestly that I needed one more week. Now I keep every version, even after a decision is made.</p>
                             </article>
                         </div>
                     </section>
@@ -570,7 +569,7 @@
                     <section class="detail-block block-about">
                         <div class="block-about-intro">
                             <h3 class="block-heading">Live in a month.</h3>
-                            <p class="block-text">Encolor speaks to consumers, not businesses, so it needed its own website. It was my first project at the company.</p>
+                            <p class="block-text">Encolor is a wall-mounted lighting controller for homes. It speaks to consumers, not businesses, so it needed its own website. It was my first project at the company.</p>
                             <a class="site-link" href="https://encolor.com/" target="_blank" rel="noopener">Visit encolor.com</a>
                         </div>
                         <dl class="facts">
@@ -580,53 +579,55 @@
                             <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript</dd></div>
                         </dl>
                         <div class="screens">
-                            <div class="ipad-stack">
-                                <div class="ipad-mockup ipad-back">
-                                    <img src="assets/Slider_encolor_1.webp" alt="Encolor T10 tech support page" loading="lazy" decoding="async">
+                            <div class="compare-switch">
+                                <div class="compare-tabs">
+                                    <button type="button" class="compare-tab" aria-pressed="true">Tech support</button>
+                                    <button type="button" class="compare-tab" aria-pressed="false">How to buy</button>
+                                    <button type="button" class="compare-tab" aria-pressed="false">Setup</button>
                                 </div>
-                                <div class="ipad-mockup ipad-mid">
-                                    <img src="assets/Slider_encolor_2.webp" alt="Encolor T10 how to buy page with a world map of dealers" loading="lazy" decoding="async">
-                                </div>
-                                <div class="ipad-mockup ipad-front">
-                                    <img src="assets/Slider_encolor_3.webp" alt="Encolor T10 setup page showing dipswitch settings and channels" loading="lazy" decoding="async">
-                                </div>
+                                <span class="compare-count" aria-live="polite">1 of 3 screens</span>
                             </div>
-                            <div class="block-nav-arrows">
-                                <button type="button" class="nav-arrow" aria-label="Previous screen">&lt;</button>
-                                <button type="button" class="nav-arrow" aria-label="Next screen">&gt;</button>
+                            <div class="compare-pairs">
+                                <div class="compare-pair screen-single is-current">
+                                    <img src="assets/Slider_encolor_1.webp" width="1600" height="1190" alt="Encolor T10 tech support page" loading="lazy" decoding="async">
+                                    <p class="compare-caption">The manual, datasheet and quick start, one click each. For anything else, one email address.</p>
+                                </div>
+                                <div class="compare-pair screen-single">
+                                    <img src="assets/Slider_encolor_2.webp" width="1600" height="1190" alt="Encolor T10 how to buy page with a world map of dealers" loading="lazy" decoding="async">
+                                    <p class="compare-caption">Distributors and dealers on a world map, and one email address to find the nearest one.</p>
+                                </div>
+                                <div class="compare-pair screen-single">
+                                    <img src="assets/Slider_encolor_3.webp" width="1600" height="1190" alt="Encolor T10 setup page showing dipswitch settings and channels" loading="lazy" decoding="async">
+                                    <p class="compare-caption">An illustration shows exactly where the dipswitch is. Next to it, all eight settings and what each channel controls.</p>
+                                </div>
                             </div>
                         </div>
                     </section>
                     <section class="detail-block block-process">
                         <div class="block-process-intro">
                             <h3 class="block-heading">From kickoff to launch.</h3>
-                            <p class="block-text">I did everything from design to code. Here's how.</p>
+                            <p class="block-text">Two things shaped it: the video and the setup.</p>
                         </div>
                         <ol class="process-timeline">
                             <li class="process-step">
                                 <span class="process-step-num">01</span>
                                 <h4 class="process-step-title">Kickoff</h4>
-                                <p class="process-step-text">First project at a new company. I sat down with the product owner to set the scope. Three rules were clear from the start. Build it from scratch. Make purple the accent, so people see the brand colour right away. Keep the text short and let the product video explain the product.</p>
+                                <p class="process-step-text">I sat down with the product owner to set the scope. Three rules were clear from the start: build it from scratch, make purple the accent so people see the brand colour right away, and keep the text short and let the product video explain the product.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">02</span>
-                                <h4 class="process-step-title">Research</h4>
-                                <p class="process-step-text">I couldn’t find a product like this one, so I had nothing to copy. I picked websites I liked and studied how they show video and use typography. Then I built my own design from what worked.</p>
+                                <h4 class="process-step-title">Video first</h4>
+                                <p class="process-step-text">There was no product like this one to learn from, so I studied websites I liked for how they show video and use type. The video had to explain the product, so I built the page around it: it’s the first thing you see, and everything else supports it.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">03</span>
-                                <h4 class="process-step-title">Design</h4>
-                                <p class="process-step-text">The video had to explain the product, so I built the page around it. It’s the first thing you see, and everything else supports it.</p>
+                                <h4 class="process-step-title">Setup you can see</h4>
+                                <p class="process-step-text">Before, setting up the dipswitch meant reading a PDF manual. I didn’t know enough about that part of the hardware, so I worked it out with the product owner. Then I drew an illustration that shows exactly where the switch is, with each setting next to the channels it controls.</p>
                             </li>
                             <li class="process-step">
                                 <span class="process-step-num">04</span>
-                                <h4 class="process-step-title">Collaboration</h4>
-                                <p class="process-step-text">I got stuck on the dipswitch and the channel blocks, because I didn’t know enough about that part of the hardware. So I went to the product owner. With his help, I turned it into a visual setup guide. Each dipswitch setting is shown next to its channels and controls.</p>
-                            </li>
-                            <li class="process-step">
-                                <span class="process-step-num">05</span>
                                 <h4 class="process-step-title">Launch</h4>
-                                <p class="process-step-text">Once the design was approved, I built the whole site from scratch with HTML, CSS and JavaScript. No frameworks, no templates. It went live within a month.</p>
+                                <p class="process-step-text">Once the design was approved, I built the whole site from scratch with HTML, CSS and JavaScript. No frameworks, no templates. It’s still live, unchanged since launch.</p>
                             </li>
                         </ol>
                     </section>
@@ -653,8 +654,8 @@
                                 <span class="retro-changes-label">Specifically</span>
                                 <ul class="retro-changes-list">
                                     <li>I’d collect references first and note what works in each one before I open Figma.</li>
-                                    <li>I’d prototype the whole page early with AI, so I see how it all fits together before building.</li>
-                                    <li>Test versions against each other with A/B tests, so the final decision comes from users.</li>
+                                    <li>I’d mock up the whole page early, even roughly, so I see how the sections fit before I build them.</li>
+                                    <li>I’d show the product owner the whole page early, not one section at a time.</li>
                                 </ul>
                             </div>
                         </div>
@@ -708,6 +709,6 @@
         </div>
     </main>
 
-    <script src="main.js?v=20261214"></script>
+    <script src="main.js?v=20261214e"></script>
 </body>
 </html>

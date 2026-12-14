@@ -19,7 +19,7 @@
     const descriptions = [
         `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
         `The support website for manuals and downloads, and Purple Cloud, the portal for devices and repairs.`,
-        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
+        `A standalone website for Encolor, a wall-mounted lighting controller for homes.`
     ];
 
     const bgColors = [
@@ -541,41 +541,17 @@
         setTimeout(() => { locked = false; }, LOCK_DURATION);
     }, { passive: true });
 
-    document.querySelectorAll('.ipad-stack').forEach((stack) => {
-        const frames = Array.from(stack.querySelectorAll('.ipad-mockup'));
-        if (!frames.length) return;
-
-        const block = stack.closest('.detail-block');
-        const arrows = block ? block.querySelectorAll('.nav-arrow') : [];
-        if (arrows.length < 2) return;
-
-        const [prevBtn, nextBtn] = arrows;
-        const N = frames.length;
-        let index = 0;
-
-        const POS_CLASSES = ['pos-front', 'pos-mid', 'pos-back', 'pos-behind'];
-
-        const render = () => {
-            frames.forEach((frame, i) => {
-                frame.classList.remove(...POS_CLASSES);
-                const offset = ((i - index) % N + N) % N;
-                if (offset === 0) frame.classList.add('pos-front');
-                else if (offset === 1) frame.classList.add('pos-mid');
-                else if (offset === 2) frame.classList.add('pos-back');
-                else frame.classList.add('pos-behind');
+    // Encolor: one tablet, the tabs pick which screen it shows
+    document.querySelectorAll('.screens').forEach((screens) => {
+        const tabs = screens.querySelectorAll('.compare-tab');
+        const pairs = screens.querySelectorAll('.compare-pair');
+        const count = screens.querySelector('.compare-count');
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+                pairs.forEach((pair, k) => pair.classList.toggle('is-current', k === i));
+                if (count) count.textContent = `${i + 1} of ${tabs.length} screens`;
             });
-        };
-
-        render();
-
-        nextBtn.addEventListener('click', () => {
-            index = (index + 1) % N;
-            render();
-        });
-
-        prevBtn.addEventListener('click', () => {
-            index = (index - 1 + N) % N;
-            render();
         });
     });
 
