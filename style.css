@@ -506,7 +506,7 @@ button,
 /* ── Description ── */
 .slide-description {
     font-family: var(--font-sans);
-    font-size: clamp(0.55rem, 1.1vw, 0.8rem);
+    font-size: clamp(0.75rem, 1.1vw, 0.8rem);
     text-transform: uppercase;
     letter-spacing: 0.18em;
     text-align: center;
@@ -1725,9 +1725,9 @@ button,
     }
 
     .slide-description {
-        font-size: 0.62rem;
-        line-height: 1.65;
-        letter-spacing: 0.12em;
+        font-size: 0.72rem;
+        line-height: 1.6;
+        letter-spacing: 0.1em;
         padding: 0 8px;
     }
 
@@ -1900,7 +1900,7 @@ button,
     .slide-devices { width: clamp(200px, 32vw, 320px); }
     .slide-title   { font-size: clamp(2.2rem, 8vw, 3.6rem); }
     .slide-footer  { padding: 6px 24px 10px; gap: 6px; }
-    .slide-description { font-size: 0.58rem; }
+    .slide-description { font-size: 0.7rem; line-height: 1.5; }
     .read-more-btn { padding: 8px 28px; font-size: 0.85rem; }
     /* Tighter peeks in landscape since vertical space is the limit */
     .slide.is-prev .slide-devices {
